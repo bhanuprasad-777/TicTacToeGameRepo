@@ -1,8 +1,7 @@
-
 services:
   tic-tac-toe:
-    build: .
-    container_name: tic-tac-toe
+    image: bhanuprasad777/tictactoegame:latest
+    container_name: tictactoegame
     ports:
-      - "5000:5000"
+      - "7000:7000"
     restart: unless-stopped
