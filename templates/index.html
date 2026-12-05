@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe | Neon Arena</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="background-glow"></div>
+
+<main class="container">
+
+    <header>
+        <div class="logo">✦ NEON ARENA</div>
+        <p class="subtitle">THE ULTIMATE TIC TAC TOE BATTLE</p>
+    </header>
+
+    <section class="game-card">
+
+        <div class="game-heading">
+            <h1>Tic <span>Tac</span> Toe</h1>
+            <p>Challenge your opponent. Claim victory.</p>
+        </div>
+
+        <div class="scoreboard">
+            <div class="score x-score active" id="playerX">
+                <span class="symbol">X</span>
+                <span class="player-name">PLAYER X</span>
+                <strong id="scoreX">0</strong>
+            </div>
+
+            <div class="vs">VS</div>
+
+            <div class="score o-score" id="playerO">
+                <span class="symbol">O</span>
+                <span class="player-name">PLAYER O</span>
+                <strong id="scoreO">0</strong>
+            </div>
+        </div>
+
+        <div class="status" id="status">
+            <span class="status-dot"></span>
+            Player X's turn
+        </div>
+
+        <div class="board" id="board">
+            {% for i in range(9) %}
+            <button class="cell" data-index="{{ i }}"
+                    aria-label="Cell {{ i + 1 }}"></button>
+            {% endfor %}
+        </div>
+
+        <div class="result" id="result"></div>
+
+        <div class="actions">
+            <button class="reset-btn" id="reset">
+                ↻ New Game
+            </button>
+            <button class="clear-btn" id="clear">
+                Reset Scores
+            </button>
+        </div>
+
+        <div class="footer">
+            DESIGNED FOR CHAMPIONS <span>✦</span>
+        </div>
+
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
